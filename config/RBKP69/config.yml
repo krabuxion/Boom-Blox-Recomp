@@ -1,0 +1,10 @@
+# Boom Blox (Wii, PAL) - RBKP69
+object_base: orig/RBKP69
+object: sys/main.dol
+hash: 0e5881d55e484f7c17e3cb0c87d7dda88a58fae8
+symbols: config/RBKP69/symbols.txt
+splits: config/RBKP69/splits.txt
+# Compiler/linker version not yet identified; Wii-era CodeWarrior.
+mw_comment_version: 14
+# write_asm hits an unaligned-symbol error on .sdata (0x805E3161); split step works without it.
+write_asm: true

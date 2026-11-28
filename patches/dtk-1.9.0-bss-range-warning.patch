@@ -1,0 +1,34 @@
+diff --git a/src/util/dol.rs b/src/util/dol.rs
+index bb809a3..29026ba 100644
+--- a/src/util/dol.rs
++++ b/src/util/dol.rs
+@@ -427,17 +427,18 @@ pub fn process_dol(buf: &[u8], name: &str) -> Result<ObjInfo> {
+     if dol.has_unified_bss() {
+         // Add BSS sections from _bss_init_info
+         for (idx, (&addr, &size)) in bss_sections.iter().enumerate() {
+-            ensure!(
+-                is_bootstage
+-                    || (addr >= bss_section.address
+-                        && addr < bss_section.address + bss_section.size
+-                        && addr + size <= bss_section.address + bss_section.size),
+-                "Invalid BSS range {:#010X}-{:#010X} (DOL BSS: {:#010X}-{:#010X})",
+-                addr,
+-                addr + size,
+-                bss_section.address,
+-                bss_section.address + bss_section.size
+-            );
++            // RBKP69 patch: the DOL header BSS range is not authoritative (the original
++            // linker only covered .sbss..first small bss); trust _bss_init_info instead.
++            if !(is_bootstage
++                || (addr >= bss_section.address
++                    && addr < bss_section.address + bss_section.size
++                    && addr + size <= bss_section.address + bss_section.size))
++            {
++                log::warn!(
++                    "BSS range {:#010X}-{:#010X} outside DOL header BSS {:#010X}-{:#010X}; using _bss_init_info",
++                    addr, addr + size, bss_section.address, bss_section.address + bss_section.size
++                );
++            }
+ 
+             sections.push(ObjSection {
+                 name: format!(".bss{idx}"),

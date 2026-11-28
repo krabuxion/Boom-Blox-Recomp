@@ -1,0 +1,241 @@
+Sections:
+	.init       type:code align:4
+	extab       type:rodata align:16
+	extabindex  type:rodata align:32
+	.text       type:code align:16
+	.ctors      type:rodata align:16
+	.dtors      type:rodata align:32
+	.rodata     type:rodata align:32
+	.data       type:data align:128
+	.sdata      type:data align:8
+	.sbss       type:bss align:128
+	.sdata2     type:rodata align:32
+	.sbss2      type:bss align:16
+	.bss        type:bss align:32
+
+game/float_conv.cpp:
+	.text       start:0x80040958 end:0x80040970
+
+revolution/BASE/PPCArch.c:
+	.text       start:0x803BB7BC end:0x803BB920
+	.data       start:0x805BAE38 end:0x805BAE70
+
+revolution/OS/OSAlarm.c:
+	.text       start:0x803BCD30 end:0x803BD514
+	.data       start:0x805BB260 end:0x805BB270
+	.sbss       start:0x805E4EF0 end:0x805E4EF8
+
+revolution/OS/OSAlloc.c:
+	.text       start:0x803BD514 end:0x803BD81C
+	.sdata      start:0x805E33C8 end:0x805E33D0
+	.sbss       start:0x805E4EF8 end:0x805E4F08
+
+revolution/OS/OSAudioSystem.c:
+	.text       start:0x803BD8E4 end:0x803BDD98
+	.data       start:0x805BB270 end:0x805BB2F0
+
+revolution/OS/OSContext.c:
+	.text       start:0x803BE190 end:0x803BEA18
+	.data       start:0x805BB528 end:0x805BB708
+
+revolution/OS/OSError.c:
+	.text       start:0x803BEA18 end:0x803BF148
+	.data       start:0x805BB708 end:0x805BBA28
+	.sdata      start:0x805E33D8 end:0x805E33E0
+	.bss        start:0x80653030 end:0x80653078
+
+revolution/OS/OSInterrupt.c:
+	.text       start:0x803C21C4 end:0x803C2948
+	.data       start:0x805BC5A8 end:0x805BC5D8
+	.sbss       start:0x805E4F38 end:0x805E4F50
+
+revolution/OS/OSLink.c:
+	.text       start:0x803C2948 end:0x803C2960
+
+revolution/OS/OSMessage.c:
+	.text       start:0x803C2960 end:0x803C2C34
+
+revolution/OS/OSMemory.c:
+	.text       start:0x803C2C34 end:0x803C3448
+	.data       start:0x805BC5D8 end:0x805BC5E8
+
+revolution/OS/OSMutex.c:
+	.text       start:0x803C3448 end:0x803C374C
+
+revolution/OS/OSSync.c:
+	.text       start:0x803C4B14 end:0x803C4B94
+
+revolution/OS/OSIpc.c:
+	.text       start:0x803C6884 end:0x803C68AC
+	.sdata      start:0x805E3410 end:0x805E3418
+	.sbss       start:0x805E4F78 end:0x805E4F80
+
+revolution/OS/OSStateFlags.c:
+	.text       start:0x803C765C end:0x803C7868
+	.data       start:0x805C8820 end:0x805C8848
+	.bss        start:0x806540A0 end:0x806540C0
+
+revolution/EXI/EXIUart.c:
+	.text       start:0x803CABE4 end:0x803CAF18
+	.sbss       start:0x805E4FE0 end:0x805E4FF0
+
+revolution/SI/SISamplingRate.c:
+	.text       start:0x803CC614 end:0x803CC6F4
+	.data       start:0x805C8CB8 end:0x805C8D50
+	.sbss       start:0x805E5000 end:0x805E5008
+
+revolution/DB/db.c:
+	.text       start:0x803CC6F4 end:0x803CC7DC
+	.data       start:0x805C8D50 end:0x805C8D68
+	.sbss       start:0x805E5008 end:0x805E5010
+
+revolution/MTX/mtxvec.c:
+	.text       start:0x803D15E0 end:0x803D1634
+
+revolution/GX/GXBump.c:
+	.text       start:0x803D6AAC end:0x803D6EF8
+	.sdata2     start:0x805E6FC8 end:0x805E6FD0
+
+revolution/DVD/dvdqueue.c:
+	.text       start:0x803DE004 end:0x803DE25C
+	.bss        start:0x806598F0 end:0x80659910
+
+revolution/DVD/dvdidutils.c:
+	.text       start:0x803DEB60 end:0x803DEC50
+
+revolution/AX/AXSPB.c:
+	.text       start:0x803E3968 end:0x803E3D8C
+	.sbss       start:0x805E5338 end:0x805E5388
+	.bss        start:0x8065DEE0 end:0x8065DF60
+
+revolution/AX/AXProf.c:
+	.text       start:0x803E5390 end:0x803E53D0
+	.sbss       start:0x805E53A8 end:0x805E53B8
+
+revolution/TPL/TPL.c:
+	.text       start:0x803E5D48 end:0x803E5E7C
+	.data       start:0x805CED10 end:0x805CED40
+	.sdata      start:0x805E3540 end:0x805E3548
+
+revolution/AXFX/AXFXHooks.c:
+	.text       start:0x803E6CE4 end:0x803E6D1C
+	.sdata      start:0x805E3548 end:0x805E3550
+
+revolution/IPC/memory.c:
+	.text       start:0x803F4D7C end:0x803F52A0
+	.bss        start:0x8067C200 end:0x8067C280
+
+revolution/EUART/euart.c:
+	.text       start:0x804067DC end:0x80406B4C
+	.sbss       start:0x805E5500 end:0x805E5510
+
+revolution/BTE/bta/sys/ptim.c:
+	.text       start:0x80410AE8 end:0x80410CC8
+
+revolution/WENC/wenc.c:
+	.text       start:0x8043A46C end:0x8043A744
+	.rodata     start:0x80566720 end:0x80566760
+	.sdata2     start:0x805E7180 end:0x805E7188
+
+revolution/NdevExi2AD/exi2.c:
+	.text       start:0x80459D40 end:0x8045A4CC
+
+revolution/VF/pf_clib.c:
+	.text       start:0x8045A4CC end:0x8045A7CC
+
+revolution/VF/pf_code.c:
+	.text       start:0x8045A7CC end:0x8045A7E8
+	.rodata     start:0x80566CB8 end:0x80566D18
+
+revolution/VF/pf_w_clib.c:
+	.text       start:0x8045AE34 end:0x8045AEC8
+
+revolution/VF/pf_init_prfile2.c:
+	.text       start:0x80472248 end:0x80472288
+
+revolution/VF/pf_unmount.c:
+	.text       start:0x804722D8 end:0x80472300
+
+revolution/VF/pf_system.c:
+	.text       start:0x80472314 end:0x8047238C
+
+revolution/NWC24/NWC24Utils.c:
+	.text       start:0x8047A34C end:0x8047A574
+
+revolution/NWC24/NWC24Parser.c:
+	.text       start:0x8047E410 end:0x8047E530
+	.data       start:0x805DD410 end:0x805DD6C0
+	.sdata      start:0x805E3880 end:0x805E38C0
+
+revolution/NWC24/NWC24Ipc.c:
+	.text       start:0x80482978 end:0x80482AEC
+	.sbss       start:0x805E5630 end:0x805E5638
+
+revolution/NET/nettime.c:
+	.text       start:0x80483784 end:0x80483868
+	.sbss       start:0x805E5650 end:0x805E5658
+
+runtime/runtime.c:
+	.text       start:0x80486574 end:0x80486E24
+	.rodata     start:0x8056B120 end:0x8056B138
+
+MSL/e_atan2.c:
+	.text       start:0x80493E50 end:0x804940A8
+	.sdata2     start:0x805E7330 end:0x805E7388
+
+MSL/e_pow.c:
+	.text       start:0x804947A0 end:0x80494FB4
+	.rodata     start:0x8056BDB0 end:0x8056BDE0
+	.sdata2     start:0x805E7438 end:0x805E7548
+
+MSL/k_cos.c:
+	.text       start:0x80495580 end:0x80495690
+	.sdata2     start:0x805E75A8 end:0x805E75F0
+
+MSL/k_sin.c:
+	.text       start:0x80496D48 end:0x80496E08
+	.sdata2     start:0x805E7630 end:0x805E7668
+
+MSL/k_tan.c:
+	.text       start:0x80496E08 end:0x80497058
+	.rodata     start:0x8056BFB8 end:0x8056C020
+	.sdata2     start:0x805E7668 end:0x805E76A0
+
+MSL/s_atan.c:
+	.text       start:0x8049725C end:0x8049748C
+	.rodata     start:0x8056C020 end:0x8056C0B8
+	.sdata2     start:0x805E76A0 end:0x805E76C8
+
+MSL/s_ceil.c:
+	.text       start:0x8049748C end:0x804975D8
+	.sdata2     start:0x805E76C8 end:0x805E76D8
+
+MSL/s_copysign.c:
+	.text       start:0x804975D8 end:0x80497604
+
+MSL/s_cos.c:
+	.text       start:0x80497604 end:0x804976CC
+	.sdata2     start:0x805E76D8 end:0x805E76E0
+
+MSL/s_floor.c:
+	.text       start:0x804976CC end:0x8049781C
+	.sdata2     start:0x805E76E0 end:0x805E76F0
+
+MSL/s_frexp.c:
+	.text       start:0x8049781C end:0x804978A4
+	.sdata2     start:0x805E76F0 end:0x805E76F8
+
+MSL/s_ldexp.c:
+	.text       start:0x804978A4 end:0x80497A10
+	.sdata2     start:0x805E76F8 end:0x805E7720
+
+MSL/s_modf.c:
+	.text       start:0x80497A10 end:0x80497B0C
+
+MSL/s_sin.c:
+	.text       start:0x80497B0C end:0x80497BD8
+	.sdata2     start:0x805E7720 end:0x805E7728
+
+MSL/s_tan.c:
+	.text       start:0x80497BD8 end:0x80497C50
+	.sdata2     start:0x805E7728 end:0x805E7730

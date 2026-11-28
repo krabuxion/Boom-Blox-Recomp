@@ -1,0 +1,48 @@
+# Boom Blox (Wii, PAL RBKP69) decomp - working notes
+
+Status: build reproduces the original main.dol (SHA-1 0e5881d55e484f7c17e3cb0c87d7dda88a58fae8).
+Matched/linked from source: 55 objects (14 MSL math + 41 RVL SDK/runtime/MetroTRK), 228 functions, 35,812 bytes (0.64%).
+
+## Setup
+- orig/RBKP69/sys/main.dol  (from the disc; NOT committed). Verify the SHA-1 above.
+- dtk 1.9.0 needs patches/dtk-1.9.0-bss-range-warning.patch for this DOL (header BSS range is not authoritative).
+- elf2dol is run with `--ignore .bss` (configure.py: elf2dol_args) to reproduce the original header BSS (0x805E3D00, 0x4770).
+- symbols.txt: lbl_805E3160 is marked noreloc (false pointer reloc over data 80 40 40 00).
+
+## Compilers (verified by byte-exact matching against the DOL)
+- SDK / runtime / MetroTRK code: Metrowerks GC/3.0a5.2, flags = ogws cflags_rvl (see configure.py cflags_rvl*).
+- MSL math (fdlibm: sin/cos/tan/atan/floor/ceil/ldexp/frexp/modf/copysign/atan2/kernels): Wii/0x4201_127, -O4,p -func_align 4.
+- Linker: GC/1.3.2 (the Wii/0x4201_127 linker lays out sections differently and breaks the DOL).
+- Game code compiler: Wii-family (NOT GC): in game code (e.g. 0x80040958, 0x80100854, 0x8021690c) float->int is `stwu r1,-16(r1); fctiwz; ...`,
+  which only the Wii/* compilers emit (GC/3.0a5.2 emits fctiwz first). Function alignment is 4 everywhere (so -func_align 4 with -O4,p).
+  The exact Wii version is undetermined: all Wii/* versions are identical on every snippet tried except MSL e_pow (only 0x4201_127 matches).
+
+## Method
+- Candidate sources: doldecomp/ogws (Wii Sports Resort/RSPE01) revolution/, runtime/, MSL/, MetroTRK/.
+- Compile each file with each compiler, search the DOL's code for byte-exact function matches with relocations masked,
+  derive section addresses from relocation operands, verify data bytes, generate splits + symbol renames.
+- Known non-matching: MSL e_pow (constant pool has one extra 1.0), bte_logmsg.c (.bss 0x10 smaller), d_common/d_hash/pf_remove (byte diffs),
+  OSArena/NANDCheck/OSUtf (symbols referenced from outside the unit).
+- runtime.c: DOL has ~0x244 extra bytes between __shl2i and __cvt_dbl_ull (functions missing from ogws source).
+
+## tools/matchfind (the matching harness; paths inside are sandbox-specific, adjust before reuse)
+- msl.py: compile + masked byte search of function bytes in the DOL code. sdk.py: sweep over ogws SDK sources per compiler.
+- place2.py: derive text/data/bss section addresses from relocations and verify bytes. apply.py: write splits/symbols/configure objects.
+- diffmap.py: map differing words in the rebuilt DOL back to units (used to find bad units).
+
+## Not yet handled
+- C++ files (homebuttonMiniLib/HBM*.cpp match partly): weak functions (destructors) are placed elsewhere by the linker.
+- ~107 SDK files match only partially (source version differs from ogws); ~11 full-match files need layout fixes (extra functions in the DOL).
+- RVLFaceLib (Mii) is not in this game.
+
+## Source edits made to match this game's SDK version (vs ogws reference)
+- runtime/runtime.c: added __shr2u, __cvt_sll_flt, __cvt_ull_flt, __cvt_dbl_sll (asm, copied from the DOL).
+- BASE/PPCArch.c: removed PPCMfwpar (not in this SDK build).
+- AX/AXSPB.c: added an empty function after __AXSPBInit; the studio object is a 0x80-byte array (0x78 in reference).
+- include/decomp/decomp.h: DECOMP_FORCEACTIVE / FORCELITERAL / FORCEACTIVE_DTOR are no-ops (the dummy functions do not exist in this binary).
+
+## Open leads
+- DSP/dsp_task.c: code matches, but the original .data is 0x140 bytes (ours 0x10D): strings only referenced by the FORCEACTIVE dummy are needed.
+- AXAux, ipcMain (IPCInit is 0x48 bytes longer in the DOL), NWC24Mime/Schedule, pf_service, vi.c: layout differs from the reference source.
+- .init units (mem_TRK, __ppc_eabi_init, __mem) did not place yet.
+- state/place_res3.json = verified placements; state/exclude.json = units that break the hash (do not re-add without fixing).
