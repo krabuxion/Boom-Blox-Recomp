@@ -12,9 +12,10 @@ place of the original bytes; everything not yet decompiled is linked from the dt
 
 | | |
 |---|---|
-| Objects linked from source | 58 (14 MSL math, 43 Wii SDK / runtime / MetroTRK, 1 game) |
-| Functions matched | 246 of 34,087 |
-| Code matched | ~40.2 KB of 5.56 MB (≈ 0.72 %) |
+| Objects linked from source | 60 (14 MSL math, 45 Wii SDK / runtime / MetroTRK, 1 game) |
+| Functions matched | 258 of 34,087 |
+| Code matched (bytes, hash-gated) | ~43.6 KB of 5.56 MB (≈ 0.78 %) |
+| Matched under the rules | ~38.3 KB (≈ 0.69 %) — 3 units rely on matching hacks and are listed as `MATCH-PENDING` in `config/RBKP69/match_status.txt` |
 
 Most matched code so far is library code taken from the public
 [doldecomp/ogws](https://github.com/doldecomp/ogws) project (CC0), checked byte for byte against this binary.
@@ -59,9 +60,16 @@ The build ends with a check that the rebuilt DOL matches `config/RBKP69/build.sh
 See [`NOTES.md`](NOTES.md) for the method, the source edits needed to match this SDK build, known non-matching
 units, and open leads. `tools/matchfind/` contains the scripts used to find matches (paths are sandbox-specific).
 
+## Credits
+
+- Wii SDK / runtime / MSL / MetroTRK reference code comes from [doldecomp/ogws](https://github.com/doldecomp/ogws) (Wii Sports), CC0.
+  Only files that verify byte for byte against this binary are used, with the edits listed in `NOTES.md`.
+- The workflow in [`AGENTS.md`](AGENTS.md) is adapted from
+  [lemiur/Game-Decompilation-Skill-For-Claude](https://github.com/lemiur/Game-Decompilation-Skill-For-Claude) (CC BY 4.0).
+
 ## Contributing
 
-Pick a function, write the source, `ninja`, and check the diff with `objdiff-cli`/`objdiff`.
+Read [`AGENTS.md`](AGENTS.md) first. Pick a function, write the source, `ninja`, and check the diff with `objdiff-cli`/`objdiff`.
 Do not commit game files, `build/`, or compilers.
 
 ## License

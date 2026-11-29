@@ -103,8 +103,8 @@ def compile_obj(path,comp,out):
     r=subprocess.run([msl.wibo,sdk.sjis,exe]+sdk.flags(path)+lang+['-c',path,'-o',out],capture_output=True,text=True,cwd=msl.O,timeout=120)
     return os.path.exists(out)
 def signed16(x): return x-0x10000 if x&0x8000 else x
-def analyze(path,comp):
-    r=_analyze(path,comp,None)
+def analyze(path,comp,fill=None):
+    r=_analyze(path,comp,None,fill)
     if r['ok'] or not r.get('cands'): return r
     passed=[]
     for c in r['cands'][:8]:
@@ -112,7 +112,7 @@ def analyze(path,comp):
         if q['ok']: passed.append(q)
     if len(passed)==1: return passed[0]
     return {'file':path,'ok':False,'why':'ambiguous: %d of %d candidates pass'%(len(passed),len(r['cands'])),'cands':r['cands'],'passed':passed}
-def _analyze(path,comp,tb_override):
+def _analyze(path,comp,tb_override,fill=None):
     os.makedirs('/tmp/units',exist_ok=True)
     out='/tmp/units/'+re.sub(r'\W','_',path)+'.o'
     if not compile_obj(path,comp,out): return {'file':path,'ok':False,'why':'compile'}
@@ -192,7 +192,10 @@ def _analyze(path,comp,tb_override):
             if len(h)==1: base[sn]=h[0]
             else: unknown.append(sn)
         else: unknown.append(sn)
-    if unknown: return {'file':path,'ok':False,'why':'unplaced '+','.join(unknown)}
+    if unknown and fill:
+        for sn in list(unknown):
+            if sn in fill: base[sn]=fill[sn]; unknown.remove(sn)
+    if unknown: return {'file':path,'ok':False,'why':'unplaced '+','.join(unknown),'unplaced':unknown,'text':base['.text'],'sizes':{k:v['size'] for k,v in secs.items()},'aligns':{k:v['align'] for k,v in secs.items()}}
     # verify data
     for sn,b in base.items():
         s=secs[sn]

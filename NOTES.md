@@ -1,7 +1,7 @@
 # Boom Blox (Wii, PAL RBKP69) decomp - working notes
 
 Status: build reproduces the original main.dol (SHA-1 0e5881d55e484f7c17e3cb0c87d7dda88a58fae8).
-Matched/linked from source: 58 objects (14 MSL math + 43 RVL SDK/runtime/MetroTRK + 1 game), 246 functions, 40,240 bytes (0.72%).
+Matched/linked from source: 60 objects (14 MSL math + 45 RVL SDK/runtime/MetroTRK + 1 game), 258 functions, 43,616 bytes (0.78%).
 
 ## Setup
 - orig/RBKP69/sys/main.dol  (from the disc; NOT committed). Verify the SHA-1 above.
@@ -18,7 +18,7 @@ Matched/linked from source: 58 objects (14 MSL math + 43 RVL SDK/runtime/MetroTR
   The exact Wii version is undetermined: all Wii/* versions are identical on every snippet tried except MSL e_pow (only 0x4201_127 matches).
 
 ## Method
-- Candidate sources: doldecomp/ogws (Wii Sports Resort/RSPE01) revolution/, runtime/, MSL/, MetroTRK/.
+- Candidate sources: doldecomp/ogws (Wii Sports, RSPE01) revolution/, runtime/, MSL/, MetroTRK/.
 - Compile each file with each compiler, search the DOL's code for byte-exact function matches with relocations masked,
   derive section addresses from relocation operands, verify data bytes, generate splits + symbol renames.
 - Known non-matching: MSL e_pow (constant pool has one extra 1.0), bte_logmsg.c (.bss 0x10 smaller), d_common/d_hash/pf_remove (byte diffs),
@@ -48,3 +48,18 @@ Matched/linked from source: 58 objects (14 MSL math + 43 RVL SDK/runtime/MetroTR
 - NWC24/NWC24Schedule.c: two whole functions (0x15C and 0x1A0 bytes) missing from the reference source. pf_service, vi.c: layout differs.
 - .init units (mem_TRK, __ppc_eabi_init, __mem) did not place yet.
 - state/place_res3.json = verified placements; state/exclude.json = units that break the hash (do not re-add without fixing).
+
+## Known gaps in the placement tooling
+- Units with their own .ctors/.dtors entries (e.g. runtime/global_destructor_chain.c, which puts __destroy_global_chain_reference in .dtors$10) are not modelled; excluded for now.
+- Many SDK sources fail to compile standalone (BTE headers) or are not in this game; see state/place_res3.json for verified placements.
+
+## Honest counting
+`config/RBKP69/match_status.txt` lists units whose source relies on a matching hack (MATCH-PENDING). `tools/rules_report.py`
+prints bytes matched and matched-under-the-rules. Current hacks: AXSPB (0x80-byte storage array for a 0x78-byte struct),
+dsp_task (explicit string array only to emit an unreferenced string), NWC24Mime (offset arithmetic on the work area).
+Functions that were assembly in the original (CodeWarrior runtime, OS context/interrupt, PPC arch) are not fakematches.
+
+## Credits
+- Wii SDK / runtime / MSL / MetroTRK reference code: doldecomp/ogws (Wii Sports, RSPE01), CC0. Only files that verify
+  byte-for-byte against this binary are used, with edits listed above.
+- Workflow guidance in AGENTS.md is adapted from lemiur/Game-Decompilation-Skill-For-Claude (CC BY 4.0).

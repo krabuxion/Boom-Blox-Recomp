@@ -1,0 +1,8 @@
+# Honest-counting ledger. Format: <unit (as in splits.txt, no extension)> <TAB> <STATUS> <TAB> <reason>
+# STATUS:
+#   MATCH-PENDING  bytes match, but the source relies on a matching hack (fake storage, offset arithmetic,
+#                  padding). Keep the source, do not count it as "matched under the rules".
+# A unit is removed from this list when the hack is replaced by the real source construct.
+revolution/AX/AXSPB	MATCH-PENDING	__AXStudio is a 0x80-byte u8 array cast to AXSTUDIO (struct is 0x78 in the reference source); real struct layout for this SDK build not recovered
+revolution/DSP/dsp_task	MATCH-PENDING	__DSP_add_task_msg is explicit storage that only exists to emit a string the original kept via debug code
+revolution/NWC24/NWC24Mime	MATCH-PENDING	NWC24Base64Decode reaches the decode table via (char*)NWC24WorkP + 6400 (offset arithmetic); needs the real work-area struct for this SDK build
