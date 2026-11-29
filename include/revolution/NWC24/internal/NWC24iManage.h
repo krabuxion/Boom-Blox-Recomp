@@ -40,7 +40,9 @@ typedef struct NWC24iWork {
     NWC24iMBCHeader recvCtrl;              // at 0x1180
     NWC24iMBCEntry mbcEntry;               // at 0x1200
     char WORK_0x1280[128];
-    char base64Work[NWC24_BASE64_TABLE_SIZE]; // at 0x1300
+    // This SDK build has 0x600 more bytes of fields here than the reference source (not yet recovered).
+    u8 unk_1300[0x600];                       // at 0x1300
+    char base64Work[NWC24_BASE64_TABLE_SIZE]; // at 0x1900
     char WORK_0x1400[0x2400 - 0x1400];
     u8 flHeader[WORK_SIZE(NWC24iFLHeader)];             // at 0x2400
     u8 secretFlHeader[WORK_SIZE(NWC24iSecretFLHeader)]; // at 0x2800

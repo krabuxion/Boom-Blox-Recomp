@@ -85,7 +85,7 @@ NWC24Err NWC24Base64Decode(const char* pText, s32 textSize, u8* pData,
     s32 buf = 0;
     u32 written = 0;
     s32 i;
-    const char* table = (const char*)NWC24WorkP + 6400;
+    const char* table = NWC24WorkP->base64Work;
     s32 c;
     for (i = 0; i < textSize; i++) {
         c = (s8)table[(u8)pText[i]];
