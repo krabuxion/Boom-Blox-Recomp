@@ -282,15 +282,6 @@ cflags_rvl = [*cflags_rvl_base, "-enc SJIS", "-fp_contract off", "-ipa file"]
 cflags_rvl_rt = [*cflags_rvl_base, "-use_lmw_stmw on", "-str reuse,pool,readonly", "-fp_contract off", "-D_IEEE_LIBM"]
 cflags_rvl_trk = [*cflags_rvl_base, "-use_lmw_stmw on", "-str reuse,pool,readonly", "-inline deferred", "-sdata 0"]
 
-# Game code flags: Wii-family compiler (float->int scheduling matches Wii/*, not GC/*), 4-byte function alignment.
-# Exact Wii version (0x4201_127 .. 1.7) is not determined yet; 0x4201_127 is used because the MSL math library matches it.
-cflags_game = [
-    "-nodefaults", "-proc gekko", "-align powerpc", "-enum int", "-fp hardware",
-    "-Cpp_exceptions off", "-O4,p", "-func_align 4", "-inline auto", "-RTTI off",
-    "-str reuse,pool,readonly", "-maxerrors 1", "-nosyspath", "-i include",
-    f"-DBUILD_VERSION={version_num}",
-]
-
 # REL flags
 cflags_rel = [
     *cflags_base,
@@ -351,15 +342,6 @@ config.libs = [
         ],
     },
     {
-        "lib": "Game",
-        "mw_version": "Wii/0x4201_127",
-        "cflags": cflags_game,
-        "progress_category": "game",
-        "objects": [
-            Object(Matching, "game/float_conv.cpp"),
-        ],
-    },
-    {
         "lib": "MSL_C",
         "mw_version": "Wii/0x4201_127",
         "cflags": cflags_msl,
@@ -395,15 +377,18 @@ config.libs = [
             Object(Matching, "revolution/BASE/PPCArch.c"),
             Object(Matching, "revolution/BTE/bta/sys/ptim.c"),
             Object(Matching, "revolution/DB/db.c"),
+            Object(Matching, "revolution/DSP/dsp_task.c"),
             Object(Matching, "revolution/DVD/dvdidutils.c"),
             Object(Matching, "revolution/DVD/dvdqueue.c"),
             Object(Matching, "revolution/EUART/euart.c"),
             Object(Matching, "revolution/EXI/EXIUart.c"),
             Object(Matching, "revolution/GX/GXBump.c"),
+            Object(Matching, "revolution/IPC/ipcMain.c"),
             Object(Matching, "revolution/IPC/memory.c"),
             Object(Matching, "revolution/MTX/mtxvec.c"),
             Object(Matching, "revolution/NET/nettime.c"),
             Object(Matching, "revolution/NWC24/NWC24Ipc.c"),
+            Object(Matching, "revolution/NWC24/NWC24Mime.c"),
             Object(Matching, "revolution/NWC24/NWC24Parser.c"),
             Object(Matching, "revolution/NWC24/NWC24Utils.c"),
             Object(Matching, "revolution/NdevExi2AD/exi2.c"),

@@ -12,9 +12,9 @@ place of the original bytes; everything not yet decompiled is linked from the dt
 
 | | |
 |---|---|
-| Objects linked from source | 56 (14 MSL math, 41 Wii SDK / runtime / MetroTRK, 1 game) |
-| Functions matched | ~229 of 34,087 |
-| Code matched | ~35.8 KB of 5.56 MB (≈ 0.64 %) |
+| Objects linked from source | 58 (14 MSL math, 43 Wii SDK / runtime / MetroTRK, 1 game) |
+| Functions matched | 246 of 34,087 |
+| Code matched | ~40.2 KB of 5.56 MB (≈ 0.72 %) |
 
 Most matched code so far is library code taken from the public
 [doldecomp/ogws](https://github.com/doldecomp/ogws) project (CC0), checked byte for byte against this binary.

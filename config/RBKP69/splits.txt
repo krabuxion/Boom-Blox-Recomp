@@ -13,9 +13,6 @@ Sections:
 	.sbss2      type:bss align:16
 	.bss        type:bss align:32
 
-game/float_conv.cpp:
-	.text       start:0x80040958 end:0x80040970
-
 revolution/BASE/PPCArch.c:
 	.text       start:0x803BB7BC end:0x803BB920
 	.data       start:0x805BAE38 end:0x805BAE70
@@ -121,6 +118,15 @@ revolution/AXFX/AXFXHooks.c:
 	.text       start:0x803E6CE4 end:0x803E6D1C
 	.sdata      start:0x805E3548 end:0x805E3550
 
+revolution/DSP/dsp_task.c:
+	.text       start:0x803E9A50 end:0x803EA2E4
+	.data       start:0x805CFAF0 end:0x805CFC30
+	.sbss       start:0x805E53E0 end:0x805E53F8
+
+revolution/IPC/ipcMain.c:
+	.text       start:0x803F3340 end:0x803F340C
+	.sbss       start:0x805E5430 end:0x805E5448
+
 revolution/IPC/memory.c:
 	.text       start:0x803F4D7C end:0x803F52A0
 	.bss        start:0x8067C200 end:0x8067C280
@@ -161,6 +167,11 @@ revolution/VF/pf_system.c:
 
 revolution/NWC24/NWC24Utils.c:
 	.text       start:0x8047A34C end:0x8047A574
+
+revolution/NWC24/NWC24Mime.c:
+	.text       start:0x8047DC24 end:0x8047E410
+	.data       start:0x805DD3C8 end:0x805DD410
+	.sdata      start:0x805E3878 end:0x805E3880
 
 revolution/NWC24/NWC24Parser.c:
 	.text       start:0x8047E410 end:0x8047E530

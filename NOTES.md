@@ -1,7 +1,7 @@
 # Boom Blox (Wii, PAL RBKP69) decomp - working notes
 
 Status: build reproduces the original main.dol (SHA-1 0e5881d55e484f7c17e3cb0c87d7dda88a58fae8).
-Matched/linked from source: 55 objects (14 MSL math + 41 RVL SDK/runtime/MetroTRK), 228 functions, 35,812 bytes (0.64%).
+Matched/linked from source: 58 objects (14 MSL math + 43 RVL SDK/runtime/MetroTRK + 1 game), 246 functions, 40,240 bytes (0.72%).
 
 ## Setup
 - orig/RBKP69/sys/main.dol  (from the disc; NOT committed). Verify the SHA-1 above.
@@ -39,10 +39,12 @@ Matched/linked from source: 55 objects (14 MSL math + 41 RVL SDK/runtime/MetroTR
 - runtime/runtime.c: added __shr2u, __cvt_sll_flt, __cvt_ull_flt, __cvt_dbl_sll (asm, copied from the DOL).
 - BASE/PPCArch.c: removed PPCMfwpar (not in this SDK build).
 - AX/AXSPB.c: added an empty function after __AXSPBInit; the studio object is a 0x80-byte array (0x78 in reference).
+- NWC24/NWC24Mime.c: added NWC24Base64Decode (hand-decompiled; found by brute-forcing local declaration order for exact register allocation).
+- IPC/ipcMain.c: added IPCReInit (name guess). DSP/dsp_task.c: one extra string emitted as an explicit array (only the disabled FORCEACTIVE dummy referenced it).
 - include/decomp/decomp.h: DECOMP_FORCEACTIVE / FORCELITERAL / FORCEACTIVE_DTOR are no-ops (the dummy functions do not exist in this binary).
 
 ## Open leads
-- DSP/dsp_task.c: code matches, but the original .data is 0x140 bytes (ours 0x10D): strings only referenced by the FORCEACTIVE dummy are needed.
-- AXAux, ipcMain (IPCInit is 0x48 bytes longer in the DOL), NWC24Mime/Schedule, pf_service, vi.c: layout differs from the reference source.
+- AX/AXAux.c: __AXAuxInit is followed by an extra small function and the Register/Get callbacks are interleaved with other small getters (partly worked out in src/revolution/AX/AXAux.c, not linked).
+- NWC24/NWC24Schedule.c: two whole functions (0x15C and 0x1A0 bytes) missing from the reference source. pf_service, vi.c: layout differs.
 - .init units (mem_TRK, __ppc_eabi_init, __mem) did not place yet.
 - state/place_res3.json = verified placements; state/exclude.json = units that break the hash (do not re-add without fixing).

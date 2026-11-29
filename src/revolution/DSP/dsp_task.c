@@ -329,3 +329,6 @@ void __DSP_remove_task(DSPTask* task) {
 
 DECOMP_FORCEACTIVE(dsp_task_c,
                    "__DSP_add_task() : Added task    : 0x%08X\n");
+
+// String present in the original binary but not referenced by any compiled code.
+char __DSP_add_task_msg[] = "__DSP_add_task() : Added task    : 0x%08X\n";
