@@ -2,6 +2,18 @@
 # STATUS:
 #   MATCH-PENDING  bytes match, but the source relies on a matching hack (fake storage, offset arithmetic,
 #                  padding). Keep the source, do not count it as "matched under the rules".
+#   PARTIAL-TU     valid match, but only part of the original translation unit: the other functions of the
+#                  same file differ from the reference source and stay linked from the original bytes.
+#                  Counted as matched; listed for visibility (their file-local symbols must stay out of this unit).
 # A unit is removed from this list when the hack is replaced by the real source construct.
 revolution/AX/AXSPB	MATCH-PENDING	__AXStudio is a 0x80-byte u8 array cast to AXSTUDIO (struct is 0x78 in the reference source); real struct layout for this SDK build not recovered
 revolution/DSP/dsp_task	MATCH-PENDING	__DSP_add_task_msg is explicit storage that only exists to emit a string the original kept via debug code
+revolution/GX/GXGeometry	PARTIAL-TU	GXGetCullMode does not exist in this SDK build
+revolution/GX/GXDisplayList	PARTIAL-TU	GXBeginDisplayList/GXEndDisplayList differ in this SDK build; not part of this unit
+revolution/GX/GXPixel	PARTIAL-TU	GXInitFogAdjTable differs in this SDK build; not part of this unit
+revolution/MEM/mem_heapCommon	PARTIAL-TU	MEMFindContainHeap differs in this SDK build; not part of this unit
+revolution/MTX/mtx44	PARTIAL-TU	C_MTXFrustum/C_MTXPerspective differ in this SDK build; not part of this unit
+revolution/OS/OSTime	PARTIAL-TU	OSCalendarTimeToTicks differs in this SDK build; not part of this unit
+revolution/VF/pdm_bpb	PARTIAL-TU	VFipdm_bpb_calculate_common_bpb_fields differs in this SDK build; not part of this unit
+revolution/VF/pf_api_util	PARTIAL-TU	VFiPFAPI_ParseOpenModeString/convertError differ in this SDK build; not part of this unit
+revolution/WUD/WUDHidHost	PARTIAL-TU	WUDHidHostCallback differs in this SDK build; not part of this unit

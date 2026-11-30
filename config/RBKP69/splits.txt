@@ -62,6 +62,10 @@ revolution/OS/OSMutex.c:
 revolution/OS/OSSync.c:
 	.text       start:0x803C4B14 end:0x803C4B94
 
+revolution/OS/OSTime.c:
+	.text       start:0x803C6238 end:0x803C664C
+	.data       start:0x805BC870 end:0x805BC8D0
+
 revolution/OS/OSIpc.c:
 	.text       start:0x803C6884 end:0x803C68AC
 	.sdata      start:0x805E3410 end:0x805E3418
@@ -89,9 +93,24 @@ revolution/DB/db.c:
 revolution/MTX/mtxvec.c:
 	.text       start:0x803D15E0 end:0x803D1634
 
+revolution/MTX/mtx44.c:
+	.text       start:0x803D1634 end:0x803D16CC
+	.sdata2     start:0x805E6F60 end:0x805E6F70
+
+revolution/GX/GXGeometry.c:
+	.text       start:0x803D4B0C end:0x803D50CC
+
 revolution/GX/GXBump.c:
 	.text       start:0x803D6AAC end:0x803D6EF8
 	.sdata2     start:0x805E6FC8 end:0x805E6FD0
+
+revolution/GX/GXPixel.c:
+	.text       start:0x803D7578 end:0x803D7B7C
+	.data       start:0x805CA028 end:0x805CA048
+	.sdata2     start:0x805E6FD0 end:0x805E7008
+
+revolution/GX/GXDisplayList.c:
+	.text       start:0x803D7B7C end:0x803D7BF0
 
 revolution/DVD/dvdqueue.c:
 	.text       start:0x803DE004 end:0x803DE25C
@@ -118,6 +137,11 @@ revolution/AXFX/AXFXHooks.c:
 	.text       start:0x803E6CE4 end:0x803E6D1C
 	.sdata      start:0x805E3548 end:0x805E3550
 
+revolution/MEM/mem_heapCommon.c:
+	.text       start:0x803E6D1C end:0x803E7188
+	.sbss       start:0x805E53B8 end:0x805E53C0
+	.bss        start:0x8066F660 end:0x8066F688
+
 revolution/DSP/dsp_task.c:
 	.text       start:0x803E9A50 end:0x803EA2E4
 	.data       start:0x805CFAF0 end:0x805CFC30
@@ -134,6 +158,10 @@ revolution/IPC/memory.c:
 revolution/EUART/euart.c:
 	.text       start:0x804067DC end:0x80406B4C
 	.sbss       start:0x805E5500 end:0x805E5510
+
+revolution/WUD/WUDHidHost.c:
+	.text       start:0x8040CE18 end:0x8040CE7C
+	.data       start:0x805D35C0 end:0x805D3600
 
 revolution/BTE/bta/sys/ptim.c:
 	.text       start:0x80410AE8 end:0x80410CC8
@@ -155,6 +183,13 @@ revolution/VF/pf_code.c:
 
 revolution/VF/pf_w_clib.c:
 	.text       start:0x8045AE34 end:0x8045AEC8
+
+revolution/VF/pdm_bpb.c:
+	.text       start:0x8045BAC4 end:0x8045C314
+
+revolution/VF/pf_api_util.c:
+	.text       start:0x80471F84 end:0x80471FD0
+	.data       start:0x805DD028 end:0x805DD0C8
 
 revolution/VF/pf_init_prfile2.c:
 	.text       start:0x80472248 end:0x80472288

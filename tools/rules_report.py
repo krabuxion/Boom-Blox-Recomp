@@ -18,6 +18,8 @@ for u in rep['units']:
     if name in status and status[name][0] == 'MATCH-PENDING':
         pending += int(u['measures'].get('matched_code', 0))
         print('  MATCH-PENDING %-34s %s' % (name, status[name][1][:70]))
+partial=sum(1 for v in status.values() if v[0]=='PARTIAL-TU')
+print('partial-TU units (valid, subset of a file): %d' % partial)
 print('bytes matched (byte gate):      %7d  (%.2f%%)' % (matched, 100 * matched / total))
 print('matched under the rules:        %7d  (%.2f%%)' % (matched - pending, 100 * (matched - pending) / total))
 print('match-pending (hack in source): %7d' % pending)

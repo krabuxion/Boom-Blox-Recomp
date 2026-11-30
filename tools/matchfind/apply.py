@@ -1,7 +1,28 @@
 import json, re, sys, os, shutil, collections
 P='/home/claude/work/dtk-template/'; BK='/home/claude/work/backup_pre_sdk/'
 excl=set(json.load(open('/tmp/exclude.json'))) if os.path.exists('/tmp/exclude.json') else set()
-res=[r for r in json.load(open('/tmp/place_res3.json')) if r['ok'] and r['file'] not in excl]
+import re as _re, bisect as _bis
+def _spans():
+    out=[]
+    for l in open(BK+'symbols.txt'):
+        m=_re.match(r'^(\S+) = (\.\w+):0x([0-9A-Fa-f]+);.*size:0x([0-9A-Fa-f]+)',l)
+        if m: out.append((int(m.group(3),16),int(m.group(3),16)+int(m.group(4),16)))
+    return sorted(out)
+_SP=_spans(); _ST=[x[0] for x in _SP]
+def _inside(addr):
+    i=_bis.bisect_right(_ST,addr)-1
+    for j in range(max(0,i-2),min(len(_SP),i+3)):
+        a,b=_SP[j]
+        if a<addr<b: return True
+    return False
+res=[]
+badstart=[]
+for r in json.load(open('/tmp/place_res3.json')):
+    if not r['ok'] or r['file'] in excl: continue
+    if any(_inside(b) for sn,b in r['base'].items() if sn in ('.text','.init')):
+        badstart.append(r['file']); continue
+    res.append(r)
+if badstart: print('rejected (start inside an existing function):',[x.split('/')[-1] for x in badstart])
 sym=open(BK+'symbols.txt').read().split('\n'); sp=open(BK+'splits.txt').read().rstrip('\n')+'\n'; cf=open(BK+'configure.py').read()
 pat=re.compile(r'^(\S+) = (\.\w+):0x([0-9A-Fa-f]+);(.*)$')
 byaddr={}; names=collections.Counter()
