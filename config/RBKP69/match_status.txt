@@ -17,3 +17,17 @@ revolution/OS/OSTime	PARTIAL-TU	OSCalendarTimeToTicks differs in this SDK build;
 revolution/VF/pdm_bpb	PARTIAL-TU	VFipdm_bpb_calculate_common_bpb_fields differs in this SDK build; not part of this unit
 revolution/VF/pf_api_util	PARTIAL-TU	VFiPFAPI_ParseOpenModeString/convertError differ in this SDK build; not part of this unit
 revolution/WUD/WUDHidHost	PARTIAL-TU	WUDHidHostCallback differs in this SDK build; not part of this unit
+revolution/AXFX/AXFXChorus	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/BTE/bta/hh/bta_hh_utils	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/BTE/bta/sys/bta_sys_conn	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/GX/GXAttr	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/GX/GXLight	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/NWC24/NWC24MsgCommit	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/OS/OSFont	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/VF/pdm_mbr	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/VF/pf_fat12	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/VF/pf_fat16	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/VF/pf_fat32	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/BTE/stack/rfcomm/rfc_ts_frames	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/BTE/stack/sdp/sdp_db	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes
+revolution/VF/pdm_partition	PARTIAL-TU	other functions of this file differ in this SDK build and stay linked from the original bytes

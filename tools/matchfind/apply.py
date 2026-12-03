@@ -59,6 +59,10 @@ def endof(r,sn):
         if a<e0<b and a>=r['base'][sn]:
             nxt=[x for x in starts[sn] if x>=e0]
             e0=min(b,min(nxt)) if nxt else b
+    if e0%4:
+        nxt=[x for x in starts[sn] if x>=e0]
+        e4=(e0+3)//4*4
+        e0=min(e4,min(nxt)) if nxt else e4
     return e0
 def endof0(r,sn):
     b=r['base'][sn]; e=b+r['size'][sn]; a=max(r['align'][sn],4)

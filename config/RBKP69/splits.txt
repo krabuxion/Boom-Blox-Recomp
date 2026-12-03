@@ -13,6 +13,9 @@ Sections:
 	.sbss2      type:bss align:16
 	.bss        type:bss align:32
 
+revolution/BTE/bta/hh/bta_hh_utils.c:
+	.text       start:0x8000F9F8 end:0x8000FA08
+
 revolution/BASE/PPCArch.c:
 	.text       start:0x803BB7BC end:0x803BB920
 	.data       start:0x805BAE38 end:0x805BAE70
@@ -40,6 +43,13 @@ revolution/OS/OSError.c:
 	.data       start:0x805BB708 end:0x805BBA28
 	.sdata      start:0x805E33D8 end:0x805E33E0
 	.bss        start:0x80653030 end:0x80653078
+
+revolution/OS/OSFont.c:
+	.text       start:0x803C13F0 end:0x803C21C4
+	.data       start:0x805BBA98 end:0x805BC5A8
+	.sdata      start:0x805E33F8 end:0x805E3400
+	.sbss       start:0x805E4F28 end:0x805E4F38
+	.sdata2     start:0x805E6F38 end:0x805E6F40
 
 revolution/OS/OSInterrupt.c:
 	.text       start:0x803C21C4 end:0x803C2948
@@ -97,8 +107,16 @@ revolution/MTX/mtx44.c:
 	.text       start:0x803D1634 end:0x803D16CC
 	.sdata2     start:0x805E6F60 end:0x805E6F70
 
+revolution/GX/GXAttr.c:
+	.text       start:0x803D395C end:0x803D41EC
+	.data       start:0x805C9BA0 end:0x805C9C98
+	.sdata      start:0x805E3490 end:0x805E34A0
+
 revolution/GX/GXGeometry.c:
 	.text       start:0x803D4B0C end:0x803D50CC
+
+revolution/GX/GXLight.c:
+	.text       start:0x803D58F8 end:0x803D5BEC
 
 revolution/GX/GXBump.c:
 	.text       start:0x803D6AAC end:0x803D6EF8
@@ -163,8 +181,17 @@ revolution/WUD/WUDHidHost.c:
 	.text       start:0x8040CE18 end:0x8040CE7C
 	.data       start:0x805D35C0 end:0x805D3600
 
+revolution/BTE/bta/sys/bta_sys_conn.c:
+	.text       start:0x80410650 end:0x804108A4
+
 revolution/BTE/bta/sys/ptim.c:
 	.text       start:0x80410AE8 end:0x80410CC8
+
+revolution/BTE/stack/rfcomm/rfc_ts_frames.c:
+	.text       start:0x804332B0 end:0x80433448
+
+revolution/BTE/stack/sdp/sdp_db.c:
+	.text       start:0x80435EDC end:0x80435F1C
 
 revolution/WENC/wenc.c:
 	.text       start:0x8043A46C end:0x8043A744
@@ -186,6 +213,21 @@ revolution/VF/pf_w_clib.c:
 
 revolution/VF/pdm_bpb.c:
 	.text       start:0x8045BAC4 end:0x8045C314
+
+revolution/VF/pdm_partition.c:
+	.text       start:0x8045D804 end:0x8045D964
+
+revolution/VF/pdm_mbr.c:
+	.text       start:0x8045EFF0 end:0x8045F104
+
+revolution/VF/pf_fat12.c:
+	.text       start:0x80468790 end:0x80468934
+
+revolution/VF/pf_fat16.c:
+	.text       start:0x8046912C end:0x804691C4
+
+revolution/VF/pf_fat32.c:
+	.text       start:0x804696D8 end:0x804697F8
 
 revolution/VF/pf_api_util.c:
 	.text       start:0x80471F84 end:0x80471FD0
@@ -220,6 +262,10 @@ revolution/NWC24/NWC24Parser.c:
 	.text       start:0x8047E410 end:0x8047E530
 	.data       start:0x805DD410 end:0x805DD6C0
 	.sdata      start:0x805E3880 end:0x805E38C0
+
+revolution/NWC24/NWC24MsgCommit.c:
+	.text       start:0x8047E530 end:0x8047E5F8
+	.sdata      start:0x805E38C0 end:0x805E38C8
 
 revolution/NWC24/NWC24Ipc.c:
 	.text       start:0x80482978 end:0x80482AEC

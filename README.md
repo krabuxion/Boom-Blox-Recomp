@@ -12,10 +12,10 @@ place of the original bytes; everything not yet decompiled is linked from the dt
 
 | | |
 |---|---|
-| Objects linked from source | 69 (14 MSL math, 54 Wii SDK / runtime / MetroTRK, 1 game) |
-| Functions matched | 302 of 34,087 |
-| Code matched (bytes, hash-gated) | ~51.4 KB of 5.56 MB (≈ 0.92 %) |
-| Matched under the rules | ~48.1 KB (≈ 0.87 %) — 2 units rely on matching hacks and are listed as `MATCH-PENDING` in `config/RBKP69/match_status.txt`; 9 units are partial translation units |
+| Objects linked from source | 82 (14 MSL math, 67 Wii SDK / runtime / MetroTRK, 1 game) |
+| Functions matched | 348 of 34,087 |
+| Code matched (bytes, hash-gated) | ~60.6 KB of 5.56 MB (≈ 1.09 %) |
+| Matched under the rules | ~57.4 KB (≈ 1.03 %) — 2 units rely on matching hacks and are listed as `MATCH-PENDING` in `config/RBKP69/match_status.txt`; 23 units are partial translation units |
 
 Most matched code so far is library code taken from the public
 [doldecomp/ogws](https://github.com/doldecomp/ogws) project (CC0), checked byte for byte against this binary.

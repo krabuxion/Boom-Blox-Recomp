@@ -1,7 +1,7 @@
 # Boom Blox (Wii, PAL RBKP69) decomp - working notes
 
 Status: build reproduces the original main.dol (SHA-1 0e5881d55e484f7c17e3cb0c87d7dda88a58fae8).
-Matched/linked from source: 69 objects (14 MSL math + 54 RVL SDK/runtime/MetroTRK + 1 game), 302 functions, 51,376 bytes (0.92%).
+Matched/linked from source: 82 objects (14 MSL math + 67 RVL SDK/runtime/MetroTRK + 1 game), 348 functions, 60,636 bytes (1.09%).
 
 ## Setup
 - orig/RBKP69/sys/main.dol  (from the disc; NOT committed). Verify the SHA-1 above.
@@ -65,6 +65,6 @@ Functions that were assembly in the original (CodeWarrior runtime, OS context/in
 - Workflow guidance in AGENTS.md is adapted from lemiur/Game-Decompilation-Skill-For-Claude (CC BY 4.0).
 
 ## Partial translation units
-Nine units are only part of their original file (status PARTIAL-TU in match_status.txt): the DOL's other functions in that file differ from the
+23 units are only part of their original file (status PARTIAL-TU in match_status.txt): the DOL's other functions in that file differ from the
 reference source (older SDK build) and stay linked from the original bytes. Units whose removed functions share file-local (static) symbols with the
 rest of the file cannot be split this way (OSPlayRecord failed to link); placement also rejects any unit that would start inside an existing function.
